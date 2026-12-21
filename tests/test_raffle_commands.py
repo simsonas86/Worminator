@@ -12,15 +12,15 @@ install_test_environment()
 class RaffleCommandTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         raffle_module.raffle = None
-        self.original_superadmin_id = raffle_module.SUPERADMIN_ID
-        raffle_module.SUPERADMIN_ID = 123
+        self.original_superadmin_id = raffle_module.config.SUPERADMIN_ID
+        raffle_module.config.SUPERADMIN_ID = 123
 
     def tearDown(self):
         current_raffle = raffle_module.raffle
         if current_raffle and current_raffle.task:
             current_raffle.task.cancel()
         raffle_module.raffle = None
-        raffle_module.SUPERADMIN_ID = self.original_superadmin_id
+        raffle_module.config.SUPERADMIN_ID = self.original_superadmin_id
 
     async def test_UserIsSuperadmin_WhenCommandUserIdIsString_ShouldAuthorizeMatchingIntegerId(self):
         command = FakeCommand(user_id="123")
